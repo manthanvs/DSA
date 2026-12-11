@@ -10,16 +10,12 @@ class Solution:
                     j = i
                     continue
             elif i == j:
-                # print(ch, s[i], s[j], i, j)
                 j += 1
                 if j == n:
                     return True
                 continue
             if ch == s[j]:
-                # print(ch, s[i], s[j], i, j)
                 j += 1
                 if j == n:
-                    # print(1111)
                     return True
-            # print(ch, s[i], s[j], i, j)
         return False
