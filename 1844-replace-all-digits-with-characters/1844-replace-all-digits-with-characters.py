@@ -1,11 +1,10 @@
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        l = ""
-        val = 0
-        for i in s:
-            if i.isalpha():
-                l += i
-                val = ord(i)
-            else:
-                l += str(chr(val+int(i)))
-        return l
+        n = len(s)
+        if n < 2:
+            return s
+        out = list(s)
+        # Map ('a'..'z', '0'..'9') -> chr(ord(ch) + d)
+        for i in range(1, n, 2):
+            out[i] = chr(ord(out[i - 1]) + ord(out[i]) - 48)
+        return "".join(out)
