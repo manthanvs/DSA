@@ -327,6 +327,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0067-add-binary](https://github.com/manthanvs/DSA/tree/master/0067-add-binary) |
 | [0189-rotate-array](https://github.com/manthanvs/DSA/tree/master/0189-rotate-array) |
 | [0231-power-of-two](https://github.com/manthanvs/DSA/tree/master/0231-power-of-two) |
+| [0319-bulb-switcher](https://github.com/manthanvs/DSA/tree/master/0319-bulb-switcher) |
 | [0380-insert-delete-getrandom-o1](https://github.com/manthanvs/DSA/tree/master/0380-insert-delete-getrandom-o1) |
 | [0396-rotate-function](https://github.com/manthanvs/DSA/tree/master/0396-rotate-function) |
 | [0523-continuous-subarray-sum](https://github.com/manthanvs/DSA/tree/master/0523-continuous-subarray-sum) |
@@ -898,4 +899,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [1606-find-servers-that-handled-most-number-of-requests](https://github.com/manthanvs/DSA/tree/master/1606-find-servers-that-handled-most-number-of-requests) |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/manthanvs/DSA/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
