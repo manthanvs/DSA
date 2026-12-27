@@ -1,11 +1,6 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        on = set()
-        for x in bulbs:
-            if x in on:
-                on.remove(x)
-            else:
-                on.add(x)
-
-        return sorted(on)
-        
+        on = [False]*101
+        for b in bulbs:
+            on[b] = not on[b]
+        return [i for i, x in enumerate(on) if x]
