@@ -1,26 +1,33 @@
+import numpy as np
+
 class Solution:
     def minLights(self, lights: list[int]) -> int:
-        n = len(lights)
-        diff = [0] * (n + 1)
-        for i in range(n):
-            if lights[i] > 0:
-                L = max(0, i - lights[i])
-                R = min(n - 1, i + lights[i])
-                diff[L] += 1
-                diff[R + 1] -= 1
-        covered = [False] * n
-        cur = 0
-        for i in range(n):
-            cur += diff[i]
-            covered[i] = cur > 0
-        ans = 0
-        i = 0
-        while i < n:
-            if covered[i]:
-                i += 1
-                continue
-            place = min(n - 1, i + 1)
-            ans += 1
-            right = min(n - 1, place + 1)
-            i = right + 1
-        return ans
+        arr = np.asarray(lights, np.int64)
+        n = arr.size
+
+        pos_mask = arr > 0
+        pos = np.flatnonzero(pos_mask)
+        if pos.size == 0:
+            return (n + 2) // 3
+
+        v = arr[pos]
+        j = np.maximum(0, pos - v)
+        vals = pos + v + 1
+
+        reach = np.zeros(n, np.int64)
+        np.maximum.at(reach, j, vals)
+
+        running_max = np.maximum.accumulate(reach)
+        is_new_max = np.empty(n, bool)
+        is_new_max[0] = running_max[0] > 0
+        is_new_max[1:] = running_max[1:] > running_max[:-1]
+
+        jump_indices = np.flatnonzero(is_new_max)
+        prev_vals = np.empty(jump_indices.size, np.int64)
+        prev_vals[0] = 0
+        prev_vals[1:] = running_max[jump_indices[:-1]]
+
+        step_counts = np.maximum(0, jump_indices - prev_vals + 2) // 3
+        tail_count = max(0, n - int(running_max[-1]) + 2) // 3
+
+        return int(step_counts.sum()) + tail_count
